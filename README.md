@@ -39,12 +39,6 @@ Features include:
 
 The application is currently a private project at version `1.0.0`.
 
-## Demo & Screenshot
-
-The existing project documentation lists a hosted demo at [logwithjo.github.io/Todo](https://logwithjo.github.io/Todo).
-
-![To-Do App screenshot](./preview.png)
-
 ## Tech Stack
 
 - **TypeScript 5.5.3** for application logic and type checking.
@@ -89,12 +83,12 @@ For an automatic-reload development server, run `npm run dev` instead of `npm st
 
 ## Available Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run build` | Compile `src/*.ts` to JavaScript in `dist/`. |
-| `npm start` | Start the Express server on port `3000`, unless `PORT` is set. |
-| `npm run dev` | Run the server through Nodemon and restart it when `server.js` changes. |
-| `npm run prepare` | Run the build automatically during npm install lifecycle operations. |
+| Command           | Purpose                                                                 |
+| ----------------- | ----------------------------------------------------------------------- |
+| `npm run build`   | Compile `src/*.ts` to JavaScript in `dist/`.                            |
+| `npm start`       | Start the Express server on port `3000`, unless `PORT` is set.          |
+| `npm run dev`     | Run the server through Nodemon and restart it when `server.js` changes. |
+| `npm run prepare` | Run the build automatically during npm install lifecycle operations.    |
 
 ## Project Structure
 
