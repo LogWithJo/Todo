@@ -15,7 +15,7 @@ function fetchTasksFromServer() {
     return __awaiter(this, void 0, void 0, function* () {
         const response = yield fetch(`${API_BASE}/tasks`);
         if (!response.ok) {
-            return [];
+            throw new Error(`Task API failed: ${response.status}`);
         }
         const data = yield response.json();
         return data.tasks;
@@ -23,11 +23,14 @@ function fetchTasksFromServer() {
 }
 function createTaskOnServer(task) {
     return __awaiter(this, void 0, void 0, function* () {
-        yield fetch(`${API_BASE}/tasks`, {
+        const response = yield fetch(`${API_BASE}/tasks`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: task[0], state: task[1], date: task[2] }),
         });
+        if (!response.ok) {
+            throw new Error(`Unable to create task: ${response.status}`);
+        }
     });
 }
 function saveTasksToServer(tasks) {
@@ -42,11 +45,14 @@ function saveTasksToServer(tasks) {
 }
 export function addTaskToLocalStorage(taskName, date) {
     return __awaiter(this, void 0, void 0, function* () {
-        yield fetch(`${API_BASE}/tasks`, {
+        const response = yield fetch(`${API_BASE}/tasks`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: taskName, date }),
         });
+        if (!response.ok) {
+            throw new Error(`Unable to create task: ${response.status}`);
+        }
         const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
         tasks.push([taskName, State.uncompleted, date]);
         localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -95,6 +101,9 @@ export function returnRemovedTask(group, type, taskName) {
                 localStorage.setItem("tasks", JSON.stringify(all));
                 sessionStorage.removeItem("all");
                 renderTasks(all);
+                for (const task of tasksSS) {
+                    yield createTaskOnServer(task);
+                }
             }
             else if (type === RemoveType.return) {
                 const task = tasksSS.find((task) => task[0] === taskName) || ["taskName", State.completed, "date"];
@@ -112,6 +121,9 @@ export function returnRemovedTask(group, type, taskName) {
                 localStorage.setItem("tasks", JSON.stringify(all));
                 sessionStorage.removeItem("completed");
                 renderTasks(tasksSS);
+                for (const task of tasksSS) {
+                    yield createTaskOnServer(task);
+                }
             }
             else if (type === RemoveType.return) {
                 const task = tasksSS.find((task) => task[0] === taskName) || ["taskName", State.completed, "date"];
@@ -218,9 +230,10 @@ export function getDate(time) {
 }
 export function auth(taskName) {
     const LS = JSON.parse(localStorage.getItem("tasks") || "[]");
-    const all = JSON.parse(sessionStorage.getItem("tasks") || "[]");
-    const completed = JSON.parse(sessionStorage.getItem("tasks") || "[]");
-    const allTasks = [...LS, ...all, ...completed];
+    const all = JSON.parse(sessionStorage.getItem("all") || "[]");
+    const completed = JSON.parse(sessionStorage.getItem("completed") || "[]");
+    const removedTasks = JSON.parse(sessionStorage.getItem("tasks") || "[]");
+    const allTasks = [...LS, ...all, ...completed, ...removedTasks];
     return allTasks.some((task) => task[0] === taskName);
 }
 export function renameTask(taskName, newTaskName) {

@@ -16,7 +16,11 @@ export const deleteAllDeletedTasksButton = document.getElementById("deleteAllDel
 export const searchDeletedTasksInput = document.getElementById("searchDeletedTasksInput") as HTMLInputElement;
 export const noDeletedTasksMessage = document.getElementById("noDeletedTasksMessage") as HTMLElement;
 
+let deletedPageEventListenersInitialized = false;
+
 function initDeletedPageEventListeners() {
+	if (deletedPageEventListenersInitialized) return;
+	deletedPageEventListenersInitialized = true;
 	closeDeletedPopupButton.addEventListener("click", closeDeletedPopupButtonEvent);
 	deletedTasksPopup.addEventListener("click", (e) => {
 		deletedTasksPopupEvent(e);
@@ -90,19 +94,19 @@ function deletedTasksContainerEvent(e: MouseEvent) {
 	}
 }
 
-function restoreAllDeletedTasksButtonEvent() {
+async function restoreAllDeletedTasksButtonEvent() {
 	const tasksSS1: [string, State][] = JSON.parse(sessionStorage.getItem("all") || "[]");
 	const tasksSS2: [string, State][] = JSON.parse(sessionStorage.getItem("completed") || "[]");
 	const tasksSS3: [string, State][] = JSON.parse(sessionStorage.getItem("tasks") || "[]");
-	tasksSS1.forEach((task) => {
-		returnRemovedTask(Group.all, RemoveType.return, task[0]);
-	});
-	tasksSS2.forEach((task) => {
-		returnRemovedTask(Group.completed, RemoveType.return, task[0]);
-	});
-	tasksSS3.forEach((task) => {
-		returnRemovedTask(Group.tasks, RemoveType.return, task[0]);
-	});
+	for (const task of tasksSS1) {
+		await returnRemovedTask(Group.all, RemoveType.return, task[0]);
+	}
+	for (const task of tasksSS2) {
+		await returnRemovedTask(Group.completed, RemoveType.return, task[0]);
+	}
+	for (const task of tasksSS3) {
+		await returnRemovedTask(Group.tasks, RemoveType.return, task[0]);
+	}
 	if (!deletedTasksContainer) return;
 	deletedTasksContainer.innerHTML = "";
 	checkDeletedTasks();

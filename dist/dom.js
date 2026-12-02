@@ -74,8 +74,8 @@ function newTaskInputEvent(e) {
     });
 }
 function addTaskButtonEvent() {
+    var _a;
     return __awaiter(this, void 0, void 0, function* () {
-        var _a;
         newTaskInput === null || newTaskInput === void 0 ? void 0 : newTaskInput.setAttribute("disabled", "true");
         const taskName = (_a = newTaskInput === null || newTaskInput === void 0 ? void 0 : newTaskInput.value) !== null && _a !== void 0 ? _a : "";
         if (newTaskInput instanceof HTMLInputElement) {

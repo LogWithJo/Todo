@@ -1,3 +1,12 @@
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 import { returnRemovedTask } from "./data.js";
 import { removeRemovedTask, renderTasksSS, searchDelTasks } from "./deletedPageData.js";
 import Mission, { checkDeletedTasks, removeDUI } from "./deletedPageUi.js";
@@ -14,7 +23,11 @@ export const restoreAllDeletedTasksButton = document.getElementById("restoreAllD
 export const deleteAllDeletedTasksButton = document.getElementById("deleteAllDeletedTasksButton");
 export const searchDeletedTasksInput = document.getElementById("searchDeletedTasksInput");
 export const noDeletedTasksMessage = document.getElementById("noDeletedTasksMessage");
+let deletedPageEventListenersInitialized = false;
 function initDeletedPageEventListeners() {
+    if (deletedPageEventListenersInitialized)
+        return;
+    deletedPageEventListenersInitialized = true;
     closeDeletedPopupButton.addEventListener("click", closeDeletedPopupButtonEvent);
     deletedTasksPopup.addEventListener("click", (e) => {
         deletedTasksPopupEvent(e);
@@ -81,24 +94,26 @@ function deletedTasksContainerEvent(e) {
     }
 }
 function restoreAllDeletedTasksButtonEvent() {
-    const tasksSS1 = JSON.parse(sessionStorage.getItem("all") || "[]");
-    const tasksSS2 = JSON.parse(sessionStorage.getItem("completed") || "[]");
-    const tasksSS3 = JSON.parse(sessionStorage.getItem("tasks") || "[]");
-    tasksSS1.forEach((task) => {
-        returnRemovedTask(Group.all, RemoveType.return, task[0]);
+    return __awaiter(this, void 0, void 0, function* () {
+        const tasksSS1 = JSON.parse(sessionStorage.getItem("all") || "[]");
+        const tasksSS2 = JSON.parse(sessionStorage.getItem("completed") || "[]");
+        const tasksSS3 = JSON.parse(sessionStorage.getItem("tasks") || "[]");
+        for (const task of tasksSS1) {
+            yield returnRemovedTask(Group.all, RemoveType.return, task[0]);
+        }
+        for (const task of tasksSS2) {
+            yield returnRemovedTask(Group.completed, RemoveType.return, task[0]);
+        }
+        for (const task of tasksSS3) {
+            yield returnRemovedTask(Group.tasks, RemoveType.return, task[0]);
+        }
+        if (!deletedTasksContainer)
+            return;
+        deletedTasksContainer.innerHTML = "";
+        checkDeletedTasks();
+        checkTasks();
+        updateGridNumbers();
     });
-    tasksSS2.forEach((task) => {
-        returnRemovedTask(Group.completed, RemoveType.return, task[0]);
-    });
-    tasksSS3.forEach((task) => {
-        returnRemovedTask(Group.tasks, RemoveType.return, task[0]);
-    });
-    if (!deletedTasksContainer)
-        return;
-    deletedTasksContainer.innerHTML = "";
-    checkDeletedTasks();
-    checkTasks();
-    updateGridNumbers();
 }
 function deleteAllDeletedTasksButtonEvent() {
     sessionStorage.setItem("all", "[]");

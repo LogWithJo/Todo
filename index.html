@@ -1,201 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo App</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Oswald:wght@200..700&display=swap"
-    rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/all.min.css">
-  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App — Task Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>tailwind.config={theme:{extend:{colors:{'light-canvas':'#F4F6FA','light-surface':'#FFFFFF','light-surface-inset':'#E9EDF4','light-on-surface':'#1A2133','light-on-surface-muted':'#5A6479','light-primary':'#3249D6','light-primary-hover':'#2639B3','light-border':'#D8DEE9','light-success':'#1E7F54','light-success-bg':'#E3F4EB','light-warning':'#A86400','light-warning-bg':'#FBEFD9','light-error':'#C23A3A','light-error-bg':'#FBE7E7'},borderRadius:{card:'10px',modal:'16px'},spacing:{'space-1':'4px','space-2':'8px','space-3':'12px','space-4':'16px','space-6':'24px','space-8':'32px','space-12':'48px','space-16':'64px'},fontFamily:{headline:['Newsreader','serif'],body:['Instrument Sans','sans-serif']},fontSize:{'section-title':['40px',{lineHeight:'48px'}],'section-title-mobile':['28px',{lineHeight:'36px'}],'headline-lg':['32px',{lineHeight:'40px'}],'headline-md':['24px',{lineHeight:'32px'}],'body-lg':['18px',{lineHeight:'28px'}],'label-lg':['14px',{lineHeight:'20px'}],'label-sm':['12px',{lineHeight:'16px'}]}}}};</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+  <link rel="stylesheet" href="./css/all.min.css"><style>html,body{min-height:100%;margin:0}body{font-family:'Instrument Sans',sans-serif}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}</style>
 </head>
-
-<body class="min-h-screen bg-slate-950 text-white overflow-hidden">
-  <div class="absolute inset-0 overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(236,72,153,0.18),_transparent_20%)]"></div>
-  </div>
-
-  <div class="fixed inset-0 z-10 flex items-center justify-center p-4">
-    <div class="w-full max-w-6xl max-h-[94vh] overflow-scroll no-scrollbar rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-[0_40px_120px_-80px_rgba(15,23,42,0.85)] backdrop-blur-xl p-6 sm:p-8">
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Task manager</p>
-          <h1 class="mt-2 text-3xl font-bold tracking-tight text-white">To-Do App</h1>
-          <p class="mt-2 max-w-2xl text-sm text-slate-300">Organize completed, pending, and deleted tasks from one clean dashboard.</p>
-        </div>
-
-        <button
-          type="button"
-          id="openDeletedTasksButton"
-          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/40 transition hover:bg-white/15"
-        >
-          <i class="fa-solid fa-trash"></i>
-          Deleted Tasks
-        </button>
-      </div>
-
-      <div class="mt-8 grid grid-cols-1 max-sm:hidden gap-4 sm:grid-cols-3">
-        <div class="rounded-[1.75rem] border border-white/10 bg-slate-900/75 p-5 shadow-[0_24px_80px_-40px_rgba(255,255,255,0.18)]">
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Finished</p>
-              <p id="finishedCount" class="mt-3 text-4xl font-semibold text-white">12</p>
-            </div>
-            <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-emerald-500/15 text-emerald-200">
-              <i class="fa-solid fa-check"></i>
-            </div>
-          </div>
-        </div>
-
-        <div class="rounded-[1.75rem] border border-white/10 bg-slate-900/75 p-5 shadow-[0_24px_80px_-40px_rgba(255,255,255,0.18)]">
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Pending</p>
-              <p id="pendingCount" class="mt-3 text-4xl font-semibold text-white">12</p>
-            </div>
-            <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-yellow-400/15 text-amber-100">
-              <i class="fa-solid fa-hourglass-half"></i>
-            </div>
-          </div>
-        </div>
-
-        <div class="rounded-[1.75rem] border border-white/10 bg-slate-900/75 p-5 shadow-[0_24px_80px_-40px_rgba(255,255,255,0.18)]">
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Deleted</p>
-              <p id="deletedCount" class="mt-3 text-4xl font-semibold text-white">12</p>
-            </div>
-            <div class="flex h-12 w-12 items-center justify-center rounded-3xl bg-pink-500/15 text-pink-100">
-              <i class="fa-solid fa-trash-alt"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-8 rounded-[1.75rem] border border-white/10 bg-slate-900/80 p-5 shadow-[0_24px_80px_-40px_rgba(255,255,255,0.12)]">
-        <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr_1fr]">
-          <label class="relative block w-full rounded-full bg-slate-950/50 p-1">
-            <input id="newTaskInput" type="text" placeholder="Add a new task"
-              class="w-full rounded-full bg-slate-950/0 py-4 pl-5 pr-4 text-white placeholder:text-slate-500 outline-none" />
-          </label>
-
-          <label class="relative block w-full rounded-full bg-slate-950/50 p-1">
-            <input type="date" id="dueDateInput" class="w-full rounded-full bg-slate-950/0 py-4 pl-5 pr-4 text-white outline-none" />
-          </label>
-
-          <button id="addTaskButton" type="button"
-            class="inline-flex h-full w-full items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-6 py-4 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:scale-[1.01] active:scale-95">
-            <i class="fa-solid fa-plus mr-2"></i> Add Task
-          </button>
-        </div>
-
-        <div class="mt-4">
-          <label class="relative block rounded-full bg-slate-950/50 p-1">
-            <input id="searchTaskInput" type="search" placeholder="Search tasks..."
-              class="w-full rounded-full bg-slate-950/0 py-4 pl-12 pr-4 text-white placeholder:text-slate-500 outline-none" />
-            <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          </label>
-        </div>
-      </div>
-
-      <section class="mt-8 rounded-[1.75rem] border border-white/10 bg-slate-900/80 p-6 shadow-[0_36px_100px_-60px_rgba(0,0,0,0.4)]">
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 class="text-xl font-semibold text-white">Your Tasks</h2>
-            <p class="text-sm text-slate-400">Swipe through the list and manage tasks instantly.</p>
-          </div>
-          <div class="text-sm text-slate-400">Drag & drop enabled</div>
-        </div>
-
-        <div class="mt-5 flex flex-col gap-3 max-h-[42vh] overflow-y-auto" id="taskListContainer"></div>
-
-        <div id="emptyTasksMessage" class="hidden mt-4 rounded-3xl border border-dashed border-white/10 bg-slate-950/70 p-8 text-center text-slate-400">
-          <div class="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-slate-800/70 text-3xl text-slate-300">
-            <i class="fa-solid fa-list-check"></i>
-          </div>
-          <p class="text-lg font-semibold text-white">No tasks yet</p>
-          <p class="mt-2 text-sm text-slate-400">Start by adding a task above.</p>
-        </div>
-      </section>
-
-      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button id="deleteAllButton" type="button" data-type="deleteAll"
-          class="w-full rounded-3xl bg-slate-800/80 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/20 transition hover:bg-slate-800">
-          Delete All
-        </button>
-
-        <button id="deleteCompletedButton" type="button" data-type="deleteCompleted"
-          class="w-full rounded-3xl bg-gradient-to-r from-fuchsia-500 to-rose-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-500/20 transition hover:opacity-95">
-          Delete Completed
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="errorMessage"
-    class="fixed left-1/2 top-6 z-50 -translate-x-1/2 rounded-3xl border border-white/10 bg-red-500/15 px-5 py-3 text-sm font-semibold text-red-100 backdrop-blur-xl shadow-lg shadow-red-500/10 hidden">
-  </div>
-
-  <button type="button" id="undoButton"
-    class="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-white/10 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/30 transition hover:bg-white/20">
-    <i class="fa-solid fa-arrow-rotate-left mr-2"></i> Undo
-  </button>
-
-  <div id="deletedTasksPopup" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xl p-4 sm:p-8">
-    <div class="mx-auto flex h-full max-w-5xl flex-col justify-start rounded-[2rem] border border-white/10 bg-slate-950/95 p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <h2 class="text-3xl font-bold text-white">Deleted Tasks</h2>
-          <p class="mt-2 text-sm text-slate-400">Restore or permanently remove deleted tasks.</p>
-        </div>
-        <button id="closeDeletedPopupButton" type="button"
-          class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-slate-900/70 text-white transition hover:bg-slate-900">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div class="relative w-full lg:max-w-md">
-          <input id="searchDeletedTasksInput" type="text" placeholder="Search deleted tasks"
-            class="w-full rounded-full border border-white/10 bg-slate-900/70 py-4 pl-12 pr-4 text-white outline-none placeholder:text-slate-500" />
-          <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-500"></i>
-        </div>
-
-        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <button id="restoreAllDeletedTasksButton" type="button"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-500/25">
-            <i class="fa-solid fa-rotate-left"></i> Restore All
-          </button>
-          <button id="deleteAllDeletedTasksButton" type="button"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-pink-500/15 px-5 py-3 text-sm font-semibold text-pink-100 transition hover:bg-pink-500/25">
-            <i class="fa-solid fa-trash"></i> Delete All Forever
-          </button>
-        </div>
-      </div>
-
-      <div id="deletedTasksContainer" class="mt-6 grid grid-cols-1 gap-4 overflow-y-auto lg:grid-cols-2 xl:grid-cols-3"></div>
-
-      <div id="noDeletedTasksMessage" class="mt-8 flex flex-col items-center justify-center rounded-[1.75rem] border border-dashed border-white/10 bg-slate-900/70 p-10 text-center text-slate-400">
-        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sky-500/20 text-2xl text-sky-100">
-          <i class="fa-solid fa-trash-can"></i>
-        </div>
-        <p class="text-xl font-semibold text-white">No Deleted Tasks Yet</p>
-        <p class="mt-2 text-sm text-slate-400">Deleted tasks will appear here so you can restore them later.</p>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="./dist/main.js"></script>
-  <script type="module" src="./dist/deletedPageDom.js"></script>
-  <script type="module" src="./dist/deletedPageData.js"></script>
-  <script type="module" src="./dist/deletedPageUi.js"></script>
-
-</body>
-
-</html>
+<body class="bg-light-canvas text-light-on-surface">
+<div class="min-h-screen w-full px-space-4 sm:px-space-6 lg:px-space-8 py-space-8 md:py-space-16"><div class="max-w-5xl mx-auto flex flex-col gap-space-8">
+<header class="grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-space-6 pb-space-6 border-b border-light-border"><div class="md:col-span-8 flex flex-col gap-space-2"><span class="text-label-sm tracking-widest uppercase text-light-on-surface-muted">TASK MANAGER</span><h1 class="font-headline text-section-title-mobile md:text-section-title font-semibold">To-Do App</h1><p class="text-body-lg text-light-on-surface-muted max-w-prose">Organize completed, pending, and deleted tasks from one clean dashboard.</p></div><div class="md:col-span-4 flex md:justify-end"><button id="openDeletedTasksButton" type="button" class="inline-flex items-center justify-center gap-space-2 min-h-[44px] px-space-4 py-space-3 rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-inset"><i class="fa-solid fa-trash text-light-on-surface-muted"></i><span class="text-label-lg">Deleted Tasks</span></button></div></header>
+<main class="flex flex-col gap-space-8">
+<section aria-label="Task summary" class="grid grid-cols-1 md:grid-cols-12 gap-space-4 md:gap-space-6"><article class="md:col-span-4 bg-light-surface border border-light-border rounded-card p-space-6 flex items-center justify-between"><div><h2 class="text-label-sm tracking-widest uppercase text-light-on-surface-muted">FINISHED</h2><p id="finishedCount" class="font-headline text-headline-lg tabular-nums">0</p></div><div class="w-11 h-11 rounded-full bg-light-success-bg text-light-success border border-light-border flex items-center justify-center"><i class="fa-solid fa-check"></i></div></article><article class="md:col-span-4 bg-light-surface border border-light-border rounded-card p-space-6 flex items-center justify-between"><div><h2 class="text-label-sm tracking-widest uppercase text-light-on-surface-muted">PENDING</h2><p id="pendingCount" class="font-headline text-headline-lg tabular-nums">0</p></div><div class="w-11 h-11 rounded-full bg-light-warning-bg text-light-warning border border-light-border flex items-center justify-center"><i class="fa-solid fa-hourglass-half"></i></div></article><article class="md:col-span-4 bg-light-surface border border-light-border rounded-card p-space-6 flex items-center justify-between"><div><h2 class="text-label-sm tracking-widest uppercase text-light-on-surface-muted">DELETED</h2><p id="deletedCount" class="font-headline text-headline-lg tabular-nums">0</p></div><div class="w-11 h-11 rounded-full bg-light-error-bg text-light-error border border-light-border flex items-center justify-center"><i class="fa-solid fa-trash"></i></div></article></section>
+<section aria-label="Add and search tasks" class="bg-light-surface border border-light-border rounded-card p-space-6 flex flex-col gap-space-4"><div class="grid grid-cols-1 md:grid-cols-12 gap-space-3 items-stretch"><div class="md:col-span-6"><label for="newTaskInput" class="sr-only">Add a new task</label><input id="newTaskInput" type="text" placeholder="Add a new task" class="w-full min-h-[44px] px-space-4 py-space-2 rounded bg-light-surface text-light-on-surface border border-light-border focus:outline-none focus:ring-2 focus:ring-light-primary text-body-lg"></div><div class="md:col-span-3"><label for="dueDateInput" class="sr-only">Due date</label><input id="dueDateInput" type="date" class="w-full min-h-[44px] px-space-4 py-space-2 rounded bg-light-surface text-light-on-surface border border-light-border focus:outline-none focus:ring-2 focus:ring-light-primary text-body-lg"></div><div class="md:col-span-3"><button id="addTaskButton" type="button" class="w-full inline-flex items-center justify-center gap-space-2 min-h-[44px] px-space-6 py-space-2 rounded bg-light-primary text-white hover:bg-light-primary-hover"><i class="fa-solid fa-plus"></i><span class="text-label-lg">Add Task</span></button></div></div><div class="relative flex items-center"><i class="fa-solid fa-magnifying-glass absolute left-space-4 text-light-on-surface-muted"></i><input id="searchTaskInput" type="search" placeholder="Search tasks..." class="w-full min-h-[44px] pl-space-12 pr-space-4 py-space-2 rounded bg-light-surface-inset text-light-on-surface border border-light-border focus:outline-none focus:ring-2 focus:ring-light-primary text-body-lg"></div></section>
+<section aria-label="Your Tasks" class="bg-light-surface border border-light-border rounded-card p-space-6 flex flex-col gap-space-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-2"><div><h2 class="font-headline text-headline-md">Your Tasks</h2><p class="text-body-lg text-light-on-surface-muted">Swipe through the list and manage tasks instantly.</p></div><span class="text-label-sm text-light-on-surface-muted">Drag &amp; drop enabled</span></div><div id="taskListContainer" class="flex flex-col gap-space-3 max-h-[42vh] overflow-y-auto" aria-live="polite"></div><div id="emptyTasksMessage" class="hidden rounded border border-dashed border-light-border bg-light-surface-inset p-space-8 text-center text-light-on-surface-muted"><i class="fa-solid fa-list-check text-3xl"></i><p class="font-headline text-headline-md">No tasks yet</p><p>Start by adding a task above.</p></div></section>
+</main>
+<footer class="grid grid-cols-1 sm:grid-cols-12 gap-space-4"><button id="deleteAllButton" type="button" data-type="deleteAll" class="sm:col-span-6 w-full min-h-[44px] px-space-6 py-space-3 rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-inset text-label-lg">Delete All</button><button id="deleteCompletedButton" type="button" data-type="deleteCompleted" class="sm:col-span-6 w-full min-h-[44px] px-space-6 py-space-3 rounded bg-light-surface text-light-error border border-light-error hover:bg-light-error hover:text-white text-label-lg">Delete Completed</button></footer>
+</div></div>
+<div id="errorMessage" class="fixed left-1/2 top-6 z-50 hidden -translate-x-1/2 rounded bg-light-error-bg border border-light-error px-5 py-3 text-sm font-semibold text-light-error"></div><button id="undoButton" type="button" class="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded bg-light-primary px-6 py-3 text-sm font-semibold text-white"><i class="fa-solid fa-arrow-rotate-left mr-2"></i>Undo</button>
+<div id="deletedTasksPopup" class="fixed inset-0 z-50 hidden bg-light-canvas/95 p-4 sm:p-8"><div class="mx-auto flex h-full max-w-5xl flex-col rounded-modal border border-light-border bg-light-surface p-6 shadow-2xl"><div class="flex items-start justify-between"><div><h2 class="font-headline text-section-title-mobile md:text-section-title">Deleted Tasks</h2><p class="text-body-lg text-light-on-surface-muted">Restore or permanently remove deleted tasks.</p></div><button id="closeDeletedPopupButton" type="button" class="h-11 w-11 rounded-full border border-light-border bg-light-surface"><i class="fa-solid fa-xmark"></i></button></div><div class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"><div class="relative w-full lg:max-w-md"><i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-light-on-surface-muted"></i><input id="searchDeletedTasksInput" type="text" placeholder="Search deleted tasks" class="w-full rounded px-5 py-4 pl-12 border border-light-border bg-light-surface-inset"></div><div class="flex w-full gap-3 sm:w-auto"><button id="restoreAllDeletedTasksButton" type="button" class="rounded bg-light-success-bg px-5 py-3 text-light-success">Restore All</button><button id="deleteAllDeletedTasksButton" type="button" class="rounded bg-light-error-bg px-5 py-3 text-light-error">Delete All Forever</button></div></div><div id="deletedTasksContainer" class="mt-6 grid grid-cols-1 gap-4 overflow-y-auto lg:grid-cols-2 xl:grid-cols-3"></div><div id="noDeletedTasksMessage" class="mt-8 rounded border border-dashed border-light-border bg-light-surface-inset p-10 text-center text-light-on-surface-muted"><i class="fa-solid fa-trash-can text-2xl"></i><p class="font-headline text-headline-md">No Deleted Tasks Yet</p><p>Deleted tasks will appear here so you can restore them later.</p></div></div></div>
+<script type="module" src="./dist/main.js"></script><script type="module" src="./dist/deletedPageDom.js"></script><script type="module" src="./dist/deletedPageData.js"></script><script type="module" src="./dist/deletedPageUi.js"></script>
+</body></html>

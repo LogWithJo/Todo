@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App — Task Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-indigo': '#3249D6',
+        'cat-teal': '#1B7F86',
+        'cat-plum': '#8A3A9C',
+        'cat-rust': '#B4532A',
+        'cat-olive': '#5E7A1E',
+        'cat-slate': '#4B5A78',
+        'light-canvas': '#F4F6FA',
+        'light-surface-inset': '#E9EDF4',
+        'light-surface': '#FFFFFF',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#1A2133',
+        'light-on-surface-muted': '#5A6479',
+        'light-primary': '#3249D6',
+        'light-primary-hover': '#2639B3',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E5A91A',
+        'light-amber-text': '#7A5200',
+        'light-border': '#D8DEE9',
+        'light-border-strong': '#B5BFD1',
+        'light-success': '#1E7F54',
+        'light-success-bg': '#E3F4EB',
+        'light-warning': '#A86400',
+        'light-warning-bg': '#FBEFD9',
+        'light-error': '#C23A3A',
+        'light-error-bg': '#FBE7E7',
+        'light-focus-ring': '#3249D6',
+        'dark-canvas': '#121827',
+        'dark-surface-inset': '#0D1220',
+        'dark-surface': '#1A2236',
+        'dark-surface-raised': '#222C45',
+        'dark-on-surface': '#E8ECF6',
+        'dark-on-surface-muted': '#98A2B8',
+        'dark-primary': '#9AAAFF',
+        'dark-primary-hover': '#B3BFFF',
+        'dark-on-primary': '#121827',
+        'dark-secondary': '#F2B84B',
+        'dark-amber-text': '#F2B84B',
+        'dark-border': '#2B3550',
+        'dark-border-strong': '#40507A',
+        'dark-success': '#4CC38A',
+        'dark-success-bg': '#16352A',
+        'dark-warning': '#F2A93B',
+        'dark-warning-bg': '#3A2C12',
+        'dark-error': '#F27878',
+        'dark-error-bg': '#3D1D24',
+        'dark-focus-ring': '#9AAAFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'sheet': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'note-title': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'note-body': ['18px', { lineHeight: '30px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full px-space-4 sm:px-space-6 lg:px-space-8 py-space-8 md:py-space-16" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-5xl mx-auto flex flex-col gap-space-8">
+
+      <!-- Top Header -->
+      <header class="grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-space-6 pb-space-6 border-b border-light-border">
+        <div class="md:col-span-8 flex flex-col gap-space-2">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm tracking-widest uppercase text-light-on-surface-muted">TASK MANAGER</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="section-title" class="font-headline text-section-title-mobile md:text-section-title text-light-on-surface text-balance">To-Do App</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-prose">Organize completed, pending, and deleted tasks from one clean dashboard.</p>
+        </div>
+
+        <div class="md:col-span-4 flex md:justify-end">
+          <!-- COMPONENT: button-secondary -->
+          <button id="deleted-tasks-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-space-2 min-h-[44px] min-w-[44px] px-space-4 py-space-3 rounded bg-light-surface text-light-on-surface border border-light-border hover:border-light-border-strong hover:bg-light-surface-inset transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Deleted Tasks</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex flex-col gap-space-8">
+
+        <!-- Summary Metrics Row -->
+        <section aria-label="Task summary" class="grid grid-cols-1 md:grid-cols-12 gap-space-4 md:gap-space-6 items-stretch">
+          <!-- Finished Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 h-full bg-light-surface border border-light-border rounded-card p-space-6 flex items-center justify-between gap-space-4">
+            <div class="flex flex-col gap-space-2">
+              <h2 data-design-text-token="label-sm" class="font-body text-label-sm tracking-widest uppercase text-light-on-surface-muted">FINISHED</h2>
+              <p id="count-finished" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-light-success-bg text-light-success border border-light-border flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">check</span>
+            </div>
+          </article>
+
+          <!-- Pending Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 h-full bg-light-surface border border-light-border rounded-card p-space-6 flex items-center justify-between gap-space-4">
+            <div class="flex flex-col gap-space-2">
+              <h2 data-design-text-token="label-sm" class="font-body text-label-sm tracking-widest uppercase text-light-on-surface-muted">PENDING</h2>
+              <p id="count-pending" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-light-warning-bg text-light-warning border border-light-border flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">hourglass_empty</span>
+            </div>
+          </article>
+
+          <!-- Deleted Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 h-full bg-light-surface border border-light-border rounded-card p-space-6 flex items-center justify-between gap-space-4">
+            <div class="flex flex-col gap-space-2">
+              <h2 data-design-text-token="label-sm" class="font-body text-label-sm tracking-widest uppercase text-light-on-surface-muted">DELETED</h2>
+              <p id="count-deleted" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-light-error-bg text-light-error border border-light-border flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">delete</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Task Creation & Search Section -->
+        <section aria-label="Add and search tasks" data-component-id="card-panel" data-component-type="card" data-component-variant="outlined" class="bg-light-surface border border-light-border rounded-card p-space-6 flex flex-col gap-space-4">
+          <form id="add-task-form" class="grid grid-cols-1 md:grid-cols-12 gap-space-3 items-stretch">
+            <div class="md:col-span-6">
+              <label for="new-task-input" class="sr-only">Add a new task</label>
+              <input id="new-task-input" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" type="text" placeholder="Add a new task" class="w-full min-h-[44px] px-space-4 py-space-2 rounded bg-light-surface text-light-on-surface placeholder:text-light-on-surface-muted border border-light-border hover:border-light-border-strong focus:border-light-focus-ring focus:outline-none focus:ring-2 focus:ring-light-focus-ring focus:ring-offset-2 font-body text-body-lg transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <div class="md:col-span-3">
+              <label for="new-task-date" class="sr-only">Due date</label>
+              <input id="new-task-date" data-component-id="input-field-date" data-component-type="input-field" data-component-variant="date" type="date" aria-label="mm/dd/yyyy" class="w-full min-h-[44px] px-space-4 py-space-2 rounded bg-light-surface text-light-on-surface border border-light-border hover:border-light-border-strong focus:border-light-focus-ring focus:outline-none focus:ring-2 focus:ring-light-focus-ring focus:ring-offset-2 font-body text-body-lg transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <div class="md:col-span-3">
+              <!-- Single Visually Dominant Primary CTA -->
+              <button id="add-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-space-2 min-h-[44px] min-w-[44px] px-space-6 py-space-2 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Add Task</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="relative flex items-center w-full">
+            <label for="search-tasks-input" class="sr-only">Search tasks</label>
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-muted absolute left-space-4 pointer-events-none">search</span>
+            <input id="search-tasks-input" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" type="search" placeholder="Search tasks..." class="w-full min-h-[44px] pl-space-12 pr-space-4 py-space-2 rounded bg-light-surface-inset text-light-on-surface placeholder:text-light-on-surface-muted border border-light-border hover:border-light-border-strong focus:bg-light-surface focus:border-light-focus-ring focus:outline-none focus:ring-2 focus:ring-light-focus-ring focus:ring-offset-2 font-body text-body-lg transition-colors duration-state-change ease-state-change">
+          </div>
+        </section>
+
+        <!-- Your Tasks Section -->
+        <section aria-label="Your Tasks" data-component-id="card-panel" data-component-type="card" data-component-variant="outlined" class="bg-light-surface border border-light-border rounded-card p-space-6 flex flex-col gap-space-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-2">
+            <div class="flex flex-col gap-space-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Your Tasks</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted text-pretty">Swipe through the list and manage tasks instantly.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-muted shrink-0">Drag &amp; drop enabled</span>
+          </div>
+
+          <ul id="task-list" class="flex flex-col gap-space-3 hidden" aria-live="polite"></ul>
+        </section>
+
+      </main>
+
+      <!-- Bottom Bulk Actions -->
+      <footer class="grid grid-cols-1 sm:grid-cols-12 gap-space-4 pt-space-2">
+        <div class="sm:col-span-6">
+          <button id="delete-all-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-space-2 min-h-[44px] min-w-[44px] px-space-6 py-space-3 rounded bg-light-surface text-light-on-surface border border-light-border hover:border-light-border-strong hover:bg-light-surface-inset transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Delete All</span>
+          </button>
+        </div>
+
+        <div class="sm:col-span-6">
+          <button id="delete-completed-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="w-full inline-flex items-center justify-center gap-space-2 min-h-[44px] min-w-[44px] px-space-6 py-space-3 rounded bg-light-surface text-light-error border border-light-error hover:bg-light-error hover:text-light-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Delete Completed</span>
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('add-task-form');
+      var taskInput = document.getElementById('new-task-input');
+      var dateInput = document.getElementById('new-task-date');
+      var searchInput = document.getElementById('search-tasks-input');
+      var taskList = document.getElementById('task-list');
+      var pendingEl = document.getElementById('count-pending');
+      var finishedEl = document.getElementById('count-finished');
+      var deletedEl = document.getElementById('count-deleted');
+      var deleteAllBtn = document.getElementById('delete-all-btn');
+      var deleteCompletedBtn = document.getElementById('delete-completed-btn');
+
+      var counts = { finished: 12, pending: 12, deleted: 12 };
+      var tasks = [];
+
+      function updateCounts() {
+        finishedEl.textContent = String(counts.finished);
+        pendingEl.textContent = String(counts.pending);
+        deletedEl.textContent = String(counts.deleted);
+      }
+
+      function renderTasks() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var filtered = tasks.filter(function (t) {
+          return !query || t.title.toLowerCase().indexOf(query) !== -1;
+        });
+
+        taskList.innerHTML = '';
+        if (filtered.length === 0) {
+          taskList.classList.add('hidden');
+          return;
+        }
+        taskList.classList.remove('hidden');
+
+        filtered.forEach(function (task) {
+          var li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-space-4 p-space-4 rounded bg-light-surface-inset border border-light-border';
+
+          var left = document.createElement('div');
+          left.className = 'flex items-center gap-space-3 min-w-0';
+
+          var checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = task.done;
+          checkbox.setAttribute('aria-label', 'Mark ' + task.title + ' as complete');
+          checkbox.className = 'w-5 h-5 rounded border-light-border-strong text-light-primary focus:ring-2 focus:ring-light-focus-ring';
+          checkbox.addEventListener('change', function () {
+            task.done = checkbox.checked;
+            if (task.done) {
+              counts.pending = Math.max(0, counts.pending - 1);
+              counts.finished += 1;
+            } else {
+              counts.finished = Math.max(0, counts.finished - 1);
+              counts.pending += 1;
+            }
+            updateCounts();
+            renderTasks();
+          });
+
+          var textWrap = document.createElement('div');
+          textWrap.className = 'flex flex-col min-w-0';
+
+          var titleSpan = document.createElement('span');
+          titleSpan.className = 'font-body text-body-lg text-light-on-surface ' + (task.done ? 'line-through text-light-on-surface-muted' : '');
+          titleSpan.textContent = task.title;
+          textWrap.appendChild(titleSpan);
+
+          if (task.date) {
+            var dateSpan = document.createElement('span');
+            dateSpan.className = 'font-body text-body-sm text-light-on-surface-muted tabular-nums';
+            dateSpan.textContent = task.date;
+            textWrap.appendChild(dateSpan);
+          }
+
+          left.appendChild(checkbox);
+          left.appendChild(textWrap);
+
+          var removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('aria-label', 'Delete ' + task.title);
+          removeBtn.className = 'inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-light-on-surface-muted hover:text-light-error hover:bg-light-error-bg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring';
+          removeBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>';
+          removeBtn.addEventListener('click', function () {
+            tasks = tasks.filter(function (item) { return item.id !== task.id; });
+            if (task.done) {
+              counts.finished = Math.max(0, counts.finished - 1);
+            } else {
+              counts.pending = Math.max(0, counts.pending - 1);
+            }
+            counts.deleted += 1;
+            updateCounts();
+            renderTasks();
+          });
+
+          li.appendChild(left);
+          li.appendChild(removeBtn);
+          taskList.appendChild(li);
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = (taskInput.value || '').trim();
+        if (!title) return;
+        tasks.unshift({
+          id: Date.now(),
+          title: title,
+          date: dateInput.value || '',
+          done: false
+        });
+        counts.pending += 1;
+        taskInput.value = '';
+        dateInput.value = '';
+        updateCounts();
+        renderTasks();
+      });
+
+      searchInput.addEventListener('input', renderTasks);
+
+      deleteCompletedBtn.addEventListener('click', function () {
+        var removedCount = tasks.filter(function (t) { return t.done; }).length;
+        tasks = tasks.filter(function (t) { return !t.done; });
+        counts.deleted += counts.finished;
+        counts.finished = 0;
+        if (removedCount > 0) renderTasks();
+        updateCounts();
+      });
+
+      deleteAllBtn.addEventListener('click', function () {
+        counts.deleted += counts.finished + counts.pending;
+        counts.finished = 0;
+        counts.pending = 0;
+        tasks = [];
+        updateCounts();
+        renderTasks();
+      });
+    })();
+  </script>
+
+
+</body></html>
